@@ -22,6 +22,7 @@ function UploadPage() {
 
   return (
     <div
+      id="upload-section"
       style={{
         minHeight: "100vh",
         background: "#0f172a",
@@ -39,56 +40,88 @@ function UploadPage() {
         🚀 PRISM
       </h1>
 
-      <p style={{ marginBottom: "40px" }}>
+      <p
+        style={{
+          marginBottom: "50px",
+          color: "#cbd5e1",
+          fontSize: "18px",
+        }}
+      >
         AI-Powered Talent Intelligence Platform
       </p>
 
-      <h2>📄 Upload Resume</h2>
-
-      <input
-        type="file"
-        onChange={(e) => setResume(e.target.files[0])}
-      />
-
-      {resume && (
-        <p style={{ color: "#22c55e" }}>
-          ✅ {resume.name}
-        </p>
-      )}
-
-      <br />
-
-      <h2>📝 Upload Job Description</h2>
-
-      <input
-        type="file"
-        onChange={(e) => setJd(e.target.files[0])}
-      />
-
-      {jd && (
-        <p style={{ color: "#22c55e" }}>
-          ✅ {jd.name}
-        </p>
-      )}
-
-      <br />
-      <br />
-
-      <button
-        onClick={analyze}
-        disabled={!resume || !jd}
+      <div
         style={{
-          padding: "12px 25px",
-          fontSize: "18px",
-          borderRadius: "10px",
-          cursor: "pointer",
+          background: "#1e293b",
+          width: "500px",
+          margin: "auto",
+          padding: "30px",
+          borderRadius: "15px",
+          boxShadow: "0 10px 25px rgba(0,0,0,0.4)",
         }}
       >
-        Analyze Candidate
-      </button>
+        <h2>📄 Upload Resume</h2>
+
+        <input
+          type="file"
+          onChange={(e) => setResume(e.target.files[0])}
+        />
+
+        {resume && (
+          <p style={{ color: "#22c55e" }}>
+            ✅ {resume.name}
+          </p>
+        )}
+
+        <br />
+
+        <h2>📝 Upload Job Description</h2>
+
+        <input
+          type="file"
+          onChange={(e) => setJd(e.target.files[0])}
+        />
+
+        {jd && (
+          <p style={{ color: "#22c55e" }}>
+            ✅ {jd.name}
+          </p>
+        )}
+
+        <br />
+        <br />
+
+        <button
+          onClick={analyze}
+          disabled={!resume || !jd}
+          style={{
+            padding: "14px 30px",
+            fontSize: "18px",
+            borderRadius: "10px",
+            border: "none",
+            background: !resume || !jd ? "#475569" : "#2563eb",
+            color: "white",
+            cursor: !resume || !jd ? "not-allowed" : "pointer",
+            fontWeight: "600",
+            width: "100%",
+          }}
+        >
+          Analyze Candidate
+        </button>
+      </div>
 
       {loading && (
-        <div style={{ marginTop: "25px" }}>
+        <div
+          style={{
+            marginTop: "30px",
+            background: "#1e293b",
+            width: "500px",
+            marginLeft: "auto",
+            marginRight: "auto",
+            padding: "20px",
+            borderRadius: "15px",
+          }}
+        >
           <h2>🤖 AI Engine Processing Resume...</h2>
 
           <p>✅ Extracting Skills...</p>
